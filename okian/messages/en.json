@@ -1,0 +1,99 @@
+{
+  "Header": {
+    "title": "User Admin Panel",
+    "userName": "Unknown User",
+    "language": "Language",
+    "home": "Home",
+    "users": "Users",
+    "addUsers": "Add Users"
+  },
+  "Sidebar": {
+    "home": "Home",
+    "users": "Users",
+    "addUsers": "Add Users"
+  },
+  "WelcomeCard": {
+    "greeting": "Welcome back, {username}!",
+    "overview": "Here’s a quick overview of your dashboard.",
+    "button": "Go to Users"
+  },
+  "ChartContainer": {
+    "title": "Dashboard Overview"
+  },
+  "TotalUsersChart": {
+    "cityChartTitle": "Users by City",
+    "trendChartTitle": "Weekly Registration Trend",
+    "usersLabel": "Users",
+    "days": {
+      "Mon": "Mon",
+      "Tue": "Tue",
+      "Wed": "Wed",
+      "Thu": "Thu",
+      "Fri": "Fri",
+      "Sat": "Sat",
+      "Sun": "Sun"
+    }
+  },
+  "NewUser": {
+    "title": "Create New User",
+    "description": "Enter user details below",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "John Doe",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "example@mail.com",
+    "companyLabel": "Company",
+    "cityLabel": "City",
+    "submitButton": "Create User",
+    "successMessage": "User created successfully (Mock)!",
+    "errors": {
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email format",
+      "companyRequired": "Company required",
+      "cityRequired": "City required"
+    }
+  },
+  "UserDetail": {
+    "back": "Back to List",
+    "edit": "Edit User",
+    "infoTitle": "Information Details",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "city": "City",
+    "website": "Website",
+    "username": "Username"
+  },
+  "UserTable": {
+    "noUsers": "No users found matching your criteria.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "city": "City",
+      "action": "Action"
+    },
+    "details": "Details"
+  },
+  "UserFilters": {
+    "searchPlaceholder": "Search name or email...",
+    "cityPlaceholder": "Filter by City",
+    "allCities": "All Cities"
+  },
+  "UserPage": {
+    "title": "User Management",
+    "loading": "Loading users...",
+    "errorPrefix": "Error: ",
+    "fetchError": "Failed to fetch users"
+  },
+  "NotFounddd": {
+    "title": "Oops! Page Not Found",
+    "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+    "redirectText": "Redirecting to home in {seconds} seconds...",
+    "button": "Go to Home"
+  },
+  "Loading": {
+    "title": "Please Wait",
+    "subtitle": "Fetching data..."
+  }
+}

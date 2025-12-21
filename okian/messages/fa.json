@@ -1,0 +1,99 @@
+{
+  "Header": {
+    "title": "پنل مدیریت کاربران",
+    "userName": "کاربر ناشناس",
+    "language": "زبان",
+    "home": "صفحه اصلی",
+    "users": "کاربران",
+    "addUsers": "افزودن کاربر"
+  },
+  "Sidebar": {
+    "home": "صفحه اصلی",
+    "users": "کاربران",
+    "addUsers": "افزودن کاربر"
+  },
+  "WelcomeCard": {
+    "greeting": "{username} عزیز، خوش آمدید!",
+    "overview": "در اینجا نمای کلی داشبورد شما آورده شده است.",
+    "button": "مشاهده کاربران"
+  },
+  "ChartContainer": {
+    "title": "نمای کلی داشبورد"
+  },
+  "TotalUsersChart": {
+    "cityChartTitle": "کاربران بر اساس شهر",
+    "trendChartTitle": "روند ثبت‌نام هفتگی",
+    "usersLabel": "کاربران",
+    "days": {
+      "Mon": "دوشنبه",
+      "Tue": "سه‌شنبه",
+      "Wed": "چهارشنبه",
+      "Thu": "پنج‌شنبه",
+      "Fri": "جمعه",
+      "Sat": "شنبه",
+      "Sun": "یکشنبه"
+    }
+  },
+  "NewUser": {
+    "title": "ایجاد کاربر جدید",
+    "description": "مشخصات کاربر را در زیر وارد کنید",
+    "nameLabel": "نام و نام خانوادگی",
+    "namePlaceholder": "علی علوی",
+    "emailLabel": "آدرس ایمیل",
+    "emailPlaceholder": "example@mail.com",
+    "companyLabel": "شرکت",
+    "cityLabel": "شهر",
+    "submitButton": "ایجاد کاربر",
+    "successMessage": "کاربر با موفقیت ایجاد شد (تستی)!",
+    "errors": {
+      "nameRequired": "نام الزامی است",
+      "emailRequired": "ایمیل الزامی است",
+      "emailInvalid": "فرمت ایمیل صحیح نیست",
+      "companyRequired": "نام شرکت الزامی است",
+      "cityRequired": "نام شهر الزامی است"
+    }
+  },
+  "UserDetail": {
+    "back": "بازگشت به لیست",
+    "edit": "ویرایش کاربر",
+    "infoTitle": "جزئیات اطلاعات",
+    "email": "ایمیل",
+    "phone": "تلفن",
+    "company": "شرکت",
+    "city": "شهر",
+    "website": "وب‌سایت",
+    "username": "نام کاربری"
+  },
+  "UserTable": {
+    "noUsers": "هیچ کاربری با مشخصات مورد نظر شما پیدا نشد.",
+    "columns": {
+      "name": "نام",
+      "email": "ایمیل",
+      "company": "شرکت",
+      "city": "شهر",
+      "action": "عملیات"
+    },
+    "details": "جزئیات"
+  },
+  "UserFilters": {
+    "searchPlaceholder": "جستجوی نام یا ایمیل...",
+    "cityPlaceholder": "فیلتر بر اساس شهر",
+    "allCities": "همه شهرها"
+  },
+  "UserPage": {
+    "title": "مدیریت کاربران",
+    "loading": "در حال بارگذاری کاربران...",
+    "errorPrefix": "خطا: ",
+    "fetchError": "خطا در دریافت اطلاعات کاربران"
+  },
+  "NotFounddd": {
+    "title": "اوه! صفحه مورد نظر پیدا نشد",
+    "description": "ممکن است صفحه‌ای که به دنبال آن هستید حذف شده باشد، نام آن تغییر کرده باشد یا موقتاً در دسترس نباشد.",
+    "redirectText": "بازگشت خودکار به صفحه اصلی تا {seconds} ثانیه دیگر...",
+    "button": "رفتن به صفحه اصلی"
+  },
+  "Loading": {
+    "title": "لطفاً منتظر بمانید",
+    "subtitle": "در حال دریافت اطلاعات..."
+  }
+}
