@@ -4,16 +4,15 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 export default function Home() {
-  const [showModal, setShowModal] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(30);
-
-  // Check if modal has been shown before on mount
-  useEffect(() => {
-    const hasSeenModal = localStorage.getItem("hasSeenWelcomeModal");
-    if (!hasSeenModal) {
-      setShowModal(true);
+  // Initialize state based on localStorage (lazy initialization)
+  const [showModal, setShowModal] = useState(() => {
+    if (typeof window !== "undefined") {
+      const hasSeenModal = localStorage.getItem("hasSeenWelcomeModal");
+      return !hasSeenModal;
     }
-  }, []);
+    return false;
+  });
+  const [timeLeft, setTimeLeft] = useState(30);
 
   useEffect(() => {
     if (!showModal) return;
@@ -22,7 +21,9 @@ export default function Home() {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           setShowModal(false);
-          localStorage.setItem("hasSeenWelcomeModal", "true");
+          if (typeof window !== "undefined") {
+            localStorage.setItem("hasSeenWelcomeModal", "true");
+          }
           return 0;
         }
         return prev - 1;
@@ -34,7 +35,9 @@ export default function Home() {
 
   const handleCloseModal = () => {
     setShowModal(false);
-    localStorage.setItem("hasSeenWelcomeModal", "true");
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hasSeenWelcomeModal", "true");
+    }
   };
 
   return (
@@ -111,9 +114,6 @@ export default function Home() {
 
             {/* Auto-close timer info */}
             <div className="flex items-center justify-between mt-4">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                This window will close automatically in {timeLeft} seconds
-              </p>
               <div className="flex items-center gap-2">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
                   <span className="text-white font-bold text-lg">

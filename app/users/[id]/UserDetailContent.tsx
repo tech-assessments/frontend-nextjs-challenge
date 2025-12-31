@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { updateUser } from "@/src/lib/api";
+import { updateUser } from "@/lib/api";
 import { useRouter } from "next/navigation";
 
 interface UserData {
@@ -43,6 +43,7 @@ export default function UserDetailContent({
   const [isEditMode, setIsEditMode] = useState(false);
   const [user, setUser] = useState(initialUser);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const {
     register,
@@ -76,6 +77,7 @@ export default function UserDetailContent({
     if (!initialUser.id) return;
 
     setLoading(true);
+    setError(null);
     try {
       const updatedUser = await updateUser(initialUser.id, {
         name: data.name,
@@ -84,8 +86,11 @@ export default function UserDetailContent({
         username: data.username,
         company: { name: data.company },
         address: {
-          ...user.address,
           city: data.city,
+          street: user.address?.street || "",
+          suite: user.address?.suite || "",
+          zipcode: user.address?.zipcode || "",
+          geo: user.address?.geo,
         },
       });
 
@@ -93,15 +98,19 @@ export default function UserDetailContent({
         ...updatedUser,
         company: { name: data.company },
         address: {
-          ...user.address,
           city: data.city,
+          street: user.address?.street || "",
+          suite: user.address?.suite || "",
+          zipcode: user.address?.zipcode || "",
+          geo: user.address?.geo,
         },
       });
       setIsEditMode(false);
       router.refresh();
-    } catch (error) {
-      console.error("Error updating user:", error);
-      alert("❌ Error updating user");
+    } catch (err) {
+      const errorMessage =
+        err instanceof Error ? err.message : "Failed to update user";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -114,6 +123,23 @@ export default function UserDetailContent({
 
   return (
     <div className="bg-white dark:bg-gray-900 rounded-xl shadow-2xl dark:shadow-2xl max-w-2xl animate-slide-in-up overflow-hidden m-auto">
+      {/* Error Message */}
+      {error && (
+        <div className="bg-red-100 dark:bg-red-900 border-l-4 border-red-600 dark:border-red-400 p-4 m-8 animate-slide-in-up rounded">
+          <div className="flex items-center justify-between">
+            <p className="text-red-800 dark:text-red-200 font-semibold">
+              ❌ {error}
+            </p>
+            <button
+              onClick={() => setError(null)}
+              className="text-red-800 dark:text-red-200 hover:text-red-900 dark:hover:text-red-100 font-bold"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header with Avatar */}
       <div className="bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-600 dark:to-indigo-700 p-8 text-white">
         <div className="flex items-center justify-between">
@@ -129,7 +155,7 @@ export default function UserDetailContent({
           {!isEditMode && (
             <button
               onClick={handleEdit}
-              className="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 font-bold py-2 px-4 rounded-lg transition-all duration-300 hover:shadow-lg whitespace-nowrap ml-4"
+              className="bg-white dark:bg-gray-800 cursor-pointer text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 font-bold py-2 px-4 rounded-lg transition-all duration-300 hover:shadow-lg whitespace-nowrap ml-4"
             >
               ✏️ Edit
             </button>
@@ -304,7 +330,7 @@ export default function UserDetailContent({
               disabled={loading}
               className="flex-1 bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              ✕ Cancel
+              ❌ Cancel
             </button>
           </>
         ) : (

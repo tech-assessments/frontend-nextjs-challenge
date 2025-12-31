@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { createUser } from "@/src/lib/api";
+import { createUser } from "@/lib/api";
 
 interface FormData {
   name: string;
@@ -18,6 +18,7 @@ export default function CreateUserPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -34,6 +35,7 @@ export default function CreateUserPage() {
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
+    setError(null);
 
     try {
       await createUser(data);
@@ -41,9 +43,10 @@ export default function CreateUserPage() {
       setTimeout(() => {
         router.push("/users");
       }, 1500);
-    } catch (error) {
-      console.error("Error:", error);
-      alert("❌ Error creating user");
+    } catch (err) {
+      const errorMessage =
+        err instanceof Error ? err.message : "Failed to create user";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -75,6 +78,23 @@ export default function CreateUserPage() {
               <p className="text-green-800 dark:text-green-200 font-semibold">
                 ✅ User created successfully!
               </p>
+            </div>
+          )}
+
+          {/* Error Message */}
+          {error && (
+            <div className="bg-red-100 dark:bg-red-900 border-l-4 border-red-600 dark:border-red-400 p-4 m-8 animate-slide-in-up rounded">
+              <div className="flex items-center justify-between">
+                <p className="text-red-800 dark:text-red-200 font-semibold">
+                  ❌ {error}
+                </p>
+                <button
+                  onClick={() => setError(null)}
+                  className="text-red-800 dark:text-red-200 hover:text-red-900 dark:hover:text-red-100 font-bold"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
           )}
 
@@ -214,7 +234,7 @@ export default function CreateUserPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`flex-1 font-bold py-3 px-4 rounded-lg text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+                  className={`flex-1 font-bold py-3 px-4 cursor-pointer rounded-lg text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
                     loading
                       ? "bg-gray-400 dark:bg-gray-600 cursor-not-allowed"
                       : "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"

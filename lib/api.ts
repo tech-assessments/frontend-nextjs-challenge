@@ -83,13 +83,4 @@ export async function updateUser(
   }
 }
 
-export async function deleteUser(id: number | string): Promise<void> {
-  try {
-    await apiClient.delete(`/users/${id}`);
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      throw new Error(`Failed to delete user: ${error.message}`);
-    }
-    throw new Error("Failed to delete user");
-  }
-}
+

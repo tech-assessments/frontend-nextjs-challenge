@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import UserDetailContent from "./UserDetailContent";
-import { getUser } from "@/src/lib/api";
+import { getUser } from "@/lib/api";
 
 async function fetchUser(id: string) {
   try {
     const user = await getUser(id);
     return user;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
