@@ -1,61 +1,36 @@
-# 🚀 Next.js Frontend Challenge
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## 🧱 توضیح پروژه  
-در این تسک باید یک **Dashboard مدیریتی کاربران** بسازید که شامل صفحات زیر باشد:
+## Getting Started
 
----
+First, run the development server:
 
-### 1. صفحه‌ی اصلی `/`  
-- نمایش پیام خوش‌آمدگویی.  
-- دکمه‌ای برای رفتن به صفحه‌ی کاربران.  
-- *(اختیاری)* نمایش چند آمار ساده مانند تعداد کاربران یا شرکت‌ها (می‌توانید با fetch از API محاسبه کنید).
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
----
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### 2. صفحه‌ی لیست کاربران `/users`  
-- داده‌ها را از API زیر دریافت کنید:  
-  👉 [`https://jsonplaceholder.typicode.com/users`](https://jsonplaceholder.typicode.com/users)
-- کاربران را در قالب جدول یا کارت نمایش دهید.  
-- ستون‌های پیشنهادی:
-  - `Name`
-  - `Email`
-  - `Company`
-  - `City`
-- امکانات مورد انتظار:
-  - 🔍 جست‌وجوی کاربران بر اساس نام یا ایمیل  
-  - 🏷️ فیلتر بر اساس شرکت یا شهر  
-  - 🌀 نمایش حالت Loading و Error در هنگام دریافت داده  
-  - 📱 طراحی واکنش‌گرا (Responsive)
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-با کلیک روی هر کاربر، باید به صفحه‌ی جزئیات هدایت شوید.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
----
+## Learn More
 
-### 3. صفحه‌ی جزئیات کاربر `/users/[id]`  
-- داده‌ی کاربر را با `id` از همان API دریافت کنید.  
-- فیلدهای پیشنهادی برای نمایش:
-  - `name`, `username`, `email`, `phone`, `address.city`, `company.name`
-- نمایش دکمه‌ی "بازگشت" برای برگشت به `/users`.  
-- *(اختیاری)* دکمه‌ی "Edit" برای ویرایش اطلاعات کاربر در UI (بدون نیاز به ذخیره در API).
+To learn more about Next.js, take a look at the following resources:
 
----
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-### 4. صفحه‌ی ایجاد یا ویرایش کاربر `/users/new` *(اختیاری – امتیاز مثبت 🌟)*  
-- یک فرم برای ایجاد یا ویرایش کاربر طراحی کنید.  
-- نیازی به ذخیره واقعی در API نیست، اما فرم باید دارای ولیدیشن و مدیریت state باشد.  
-- می‌توانید از `React Hook Form` یا `Formik` استفاده کنید.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
----
+## Deploy on Vercel
 
-## 🧭 نحوه انجام تسک  
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-1. ریپازیتوری را clone کنید:  
-   ```bash
-   git clone <repo-url>
-2. یک branch جدید با نام خودتان بسازید:
-   ```bash
-   git checkout -b feature/<your-name>
-  
-3. پروژه را توسعه دهید.  
-4. تغییرات را commit و push کنید.  
-5. در نهایت، یک Pull Request ارسال کنید تا بررسی انجام شود.   
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
